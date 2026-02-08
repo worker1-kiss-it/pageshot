@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PageShot — Screenshot & OG Image API</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/" class="logo">⚡ PageShot</a>
+            <div class="links">
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+                <a href="/login">Log in</a>
+                <a href="/register" class="btn btn-primary btn-sm">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Screenshots via API<br>in milliseconds</h1>
+            <p>Capture pixel-perfect screenshots, OG images, and PDFs of any webpage with a single API call. No browser required.</p>
+            <a href="/register" class="btn btn-primary">Start Free →</a>
+            <a href="#pricing" class="btn btn-outline" style="margin-left:12px">View Pricing</a>
+
+            <div class="code-block">
+                <span class="comment"># Capture a screenshot</span><br>
+                <span class="keyword">curl</span> <span class="string">"https://api.pageshot.dev/api/screenshot?url=https://example.com"</span> \<br>
+                &nbsp;&nbsp;-H <span class="string">"X-API-Key: ps_your_key_here"</span> \<br>
+                &nbsp;&nbsp;-o <span class="string">screenshot.png</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="features">
+        <div class="container features">
+            <div class="feature-card">
+                <div class="icon">📸</div>
+                <h3>Pixel-Perfect Screenshots</h3>
+                <p>Capture any URL as PNG, JPEG, or full-page PDF with custom viewport dimensions.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">⚡</div>
+                <h3>Blazing Fast</h3>
+                <p>Powered by headless Chromium. Screenshots delivered in under 2 seconds.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🔑</div>
+                <h3>Simple API Keys</h3>
+                <p>Authenticate with a single header. Create and manage multiple keys from your dashboard.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📄</div>
+                <h3>PDF Export</h3>
+                <p>Generate print-ready PDFs of any webpage with background graphics preserved.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📊</div>
+                <h3>Usage Dashboard</h3>
+                <p>Track your API usage, manage keys, and monitor your monthly quota in real time.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🛡️</div>
+                <h3>Rate Limiting</h3>
+                <p>Built-in rate limiting protects your account and ensures fair usage for everyone.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2>Simple pricing</h2>
+            <p class="subtitle">Start free. Scale as you grow.</p>
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h3>Free</h3>
+                    <div class="price">$0<span>/mo</span></div>
+                    <ul>
+                        <li>50 screenshots/month</li>
+                        <li>PNG & JPEG formats</li>
+                        <li>Custom viewport</li>
+                        <li>API key access</li>
+                    </ul>
+                    <a href="/register" class="btn btn-outline" style="width:100%;justify-content:center">Get Started</a>
+                </div>
+                <div class="price-card featured">
+                    <h3>Starter</h3>
+                    <div class="price">$5<span>/mo</span></div>
+                    <ul>
+                        <li>500 screenshots/month</li>
+                        <li>PNG, JPEG & PDF</li>
+                        <li>Full-page capture</li>
+                        <li>Priority support</li>
+                    </ul>
+                    <a href="/register" class="btn btn-primary" style="width:100%;justify-content:center">Start Free Trial</a>
+                </div>
+                <div class="price-card">
+                    <h3>Pro</h3>
+                    <div class="price">$15<span>/mo</span></div>
+                    <ul>
+                        <li>5,000 screenshots/month</li>
+                        <li>All formats</li>
+                        <li>Full-page capture</li>
+                        <li>Dedicated support</li>
+                    </ul>
+                    <a href="/register" class="btn btn-outline" style="width:100%;justify-content:center">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 PageShot. Built with FastAPI & Playwright.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — PageShot</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/" class="logo">⚡ PageShot</a>
+            <div class="links">
+                <span style="color:var(--text-muted);font-size:0.9rem">{{ user.email }}</span>
+                <a href="/auth/logout" class="btn btn-outline btn-sm">Log out</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard">
+        <div class="container">
+            <div class="dash-header">
+                <h1>Dashboard</h1>
+                <span class="badge badge-active" style="font-size:0.9rem;padding:8px 16px">{{ user.plan|upper }} Plan</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="label">Screenshots This Month</div>
+                    <div class="value">{{ usage }}</div>
+                    <div class="bar"><div class="bar-fill" style="width:{{ usage_pct }}%"></div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Monthly Limit</div>
+                    <div class="value">{{ "{:,}".format(limit) }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Remaining</div>
+                    <div class="value">{{ "{:,}".format(limit - usage) }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">API Keys</div>
+                    <div class="value">{{ api_keys|length }}</div>
+                </div>
+            </div>
+
+            <div style="margin-bottom:40px">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+                    <h2 class="section-title" style="margin:0">API Keys</h2>
+                    <form method="POST" action="/api/keys" style="display:flex;gap:8px">
+                        <input type="text" name="name" placeholder="Key name" style="padding:8px 12px;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:0.85rem">
+                        <button type="submit" class="btn btn-primary btn-sm">Create Key</button>
+                    </form>
+                </div>
+                <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+                    <table class="key-table">
+                        <thead><tr><th>Name</th><th>Key</th><th>Status</th><th>Action</th></tr></thead>
+                        <tbody>
+                        {% for key in api_keys %}
+                        <tr>
+                            <td>{{ key.name }}</td>
+                            <td><code>{{ key.key[:12] }}...{{ key.key[-6:] }}</code></td>
+                            <td>
+                                {% if key.is_active %}
+                                <span class="badge badge-active">Active</span>
+                                {% else %}
+                                <span class="badge badge-inactive">Revoked</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if key.is_active %}
+                                <form method="POST" action="/api/keys/{{ key.id }}/revoke" style="display:inline">
+                                    <button type="submit" class="btn btn-outline btn-sm" style="color:var(--danger);border-color:var(--danger)">Revoke</button>
+                                </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <h2 class="section-title">Quick Start</h2>
+            <div class="code-block" style="max-width:100%">
+                <span class="comment"># Take a screenshot</span><br>
+                <span class="keyword">curl</span> <span class="string">"{{ request.base_url }}api/screenshot?url=https://example.com&width=1280&height=720&format=png"</span> \<br>
+                &nbsp;&nbsp;-H <span class="string">"X-API-Key: {% if api_keys %}{{ api_keys[0].key }}{% else %}YOUR_API_KEY{% endif %}"</span> \<br>
+                &nbsp;&nbsp;-o <span class="string">screenshot.png</span>
+            </div>
+
+            {% if user.plan == 'free' %}
+            <div style="margin-top:40px">
+                <h2 class="section-title">Upgrade Plan</h2>
+                <div class="plan-cards">
+                    <form method="POST" action="/billing/checkout">
+                        <input type="hidden" name="plan" value="starter">
+                        <div class="feature-card" style="cursor:pointer" onclick="this.closest('form').submit()">
+                            <h3>Starter — $5/mo</h3>
+                            <p style="color:var(--text-muted)">500 screenshots/month + PDF export</p>
+                        </div>
+                    </form>
+                    <form method="POST" action="/billing/checkout">
+                        <input type="hidden" name="plan" value="pro">
+                        <div class="feature-card" style="cursor:pointer" onclick="this.closest('form').submit()">
+                            <h3>Pro — $15/mo</h3>
+                            <p style="color:var(--text-muted)">5,000 screenshots/month + dedicated support</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
